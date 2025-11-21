@@ -1,0 +1,30 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <text class="nav-title">消息</text>
+  </view>
+
+  <!-- 聊天列表 -->
+  <scroll-view class="chat-list" scroll-y="true">
+    <view class="chat-item" wx:for="{{chatList}}" wx:key="messageId" bindtap="goToChatDetail" data-userid="{{item.senderId === userInfo.userId ? item.receiverId : item.senderId}}">
+      <!-- 用户头像 -->
+      <view class="avatar">
+        <image src="{{item.senderId === userInfo.userId ? item.receiver.userAvatar : item.sender.userAvatar}}" mode="aspectFill"></image>
+      </view>
+
+      <!-- 聊天信息 -->
+      <view class="chat-info">
+        <view class="user-info">
+          <text class="user-name">{{item.senderId === userInfo.userId ? item.receiver.userNickname : item.sender.userNickname}}</text>
+          <text class="message-time">{{item.sendTime}}</text>
+        </view>
+        <view class="last-message">
+          <text class="message-content">{{item.messageContent}}</text>
+          <view class="unread-count" wx:if="{{item.readStatus === 0 && item.receiverId === userInfo.userId}}">
+            <text>{{item.unreadCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

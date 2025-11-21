@@ -5,6 +5,7 @@ import lombok.Data;
 import javax.persistence.Column;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -26,6 +27,15 @@ public class ArticleMessage {
 
     @Column(name = "`create_time`")
     private Date createTime;
+
+    @Column(name = "`is_paid`")
+    private Byte isPaid;
+
+    @Column(name = "`pay_amount`")
+    private BigDecimal payAmount;
+
+    @Column(name = "`pay_description`")
+    private String payDescription;
 
     private UserMessage userMessage;
 
