@@ -4,15 +4,18 @@ import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import work.huangxin.share.model.ArticleMessage;
 import work.huangxin.share.model.CommentMessage;
 import work.huangxin.share.model.ReplayMessage;
 import work.huangxin.share.model.ThemeMessage;
 import work.huangxin.share.model.WXSessionModel;
 import work.huangxin.share.service.ArticleOperationService;
 import work.huangxin.share.service.CommentService;
+import work.huangxin.share.service.PaymentService;
 import work.huangxin.share.service.ReplayMessageOperationService;
 import work.huangxin.share.service.ThemeMessageOperationService;
 import work.huangxin.share.util.status.BaseResponse;
+import work.huangxin.share.util.status.CodeEnum;
 import work.huangxin.share.util.status.ResponseData;
 
 import javax.annotation.Resource;
@@ -32,6 +35,8 @@ public class GlobalDataController {
     private CommentService commentService;
     @Resource
     private ReplayMessageOperationService replayMessageOperationService;
+    @Resource
+    private PaymentService paymentService;
 
 
     @GetMapping("/getNewArticle/{pageNumber}")
@@ -42,8 +47,29 @@ public class GlobalDataController {
 
     @GetMapping("/getNewArticleById/{articleId}")
     @ApiOperation("通过id获取文章")
-    public BaseResponse getNewArticleById(@PathVariable Integer articleId) {
-        return ResponseData.success(articleOperationService.getNewArticleById(articleId));
+    public BaseResponse getNewArticleById(@PathVariable Integer articleId, HttpServletRequest request) {
+        ArticleMessage articleMessage = articleOperationService.getNewArticleById(articleId);
+        
+        // 检查文章是否为付费文章
+        if (articleMessage != null && articleMessage.getIsPaid() != null && articleMessage.getIsPaid() == 1) {
+            // 获取当前用户ID
+            WXSessionModel user = (WXSessionModel) request.getSession().getAttribute("user");
+            if (user == null) {
+                // 用户未登录，返回文章信息但不包含内容
+                articleMessage.setArticleContent(null);
+                return ResponseData.out(CodeEnum.SUCCESS, articleMessage);
+            }
+            
+            // 检查用户是否已购买
+            boolean hasPurchased = paymentService.checkUserPurchase(user.getUserId(), articleId);
+            if (!hasPurchased) {
+                // 用户未购买，返回文章信息但不包含内容
+                articleMessage.setArticleContent(null);
+                return ResponseData.out(CodeEnum.SUCCESS, articleMessage);
+            }
+        }
+        
+        return ResponseData.success(articleMessage);
     }
 
     @GetMapping("/getCommentById/{articleId}/{pageNumber}")

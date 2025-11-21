@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="user-name">{{chatUser.userNickname}}</text>
+      <text class="online-status" wx:if="{{chatUser.onlineStatus === 1}}">在线</text>
+      <text class="online-status offline" wx:else>离线</text>
+    </view>
+    <view class="nav-right">
+      <text class="more-icon">...</text>
+    </view>
+  </view>
+
+  <!-- 聊天内容 -->
+  <scroll-view class="chat-content" scroll-y="true" scroll-into-view="{{scrollIntoView}}" enable-back-to-top="true">
+    <view class="message-item" wx:for="{{messageList}}" wx:key="messageId">
+      <!-- 对方消息 -->
+      <view class="message-left" wx:if="{{item.senderId !== userInfo.userId}}">
+        <view class="avatar">
+          <image src="{{chatUser.userAvatar}}" mode="aspectFill"></image>
+        </view>
+        <view class="message-content">
+          <text class="message-text">{{item.messageContent}}</text>
+          <view class="message-info">
+            <text class="message-time">{{item.sendTime}}</text>
+            <text class="read-status" wx:if="{{item.readStatus === 1}}">已读</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 自己消息 -->
+      <view class="message-right" wx:else>
+        <view class="message-content">
+          <text class="message-text">{{item.messageContent}}</text>
+          <view class="message-info">
+            <text class="message-time">{{item.sendTime}}</text>
+            <text class="read-status" wx:if="{{item.readStatus === 1}}">已读</text>
+            <text class="read-status unread" wx:else>未读</text>
+          </view>
+        </view>
+        <view class="avatar">
+          <image src="{{userInfo.userAvatar}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 消息输入框 -->
+  <view class="input-area">
+    <input class="message-input" placeholder="请输入消息..." value="{{inputValue}}" bindinput="onInputChange" bindconfirm="sendMessage"></input>
+    <button class="send-btn" bindtap="sendMessage" disabled="{{!inputValue.trim()}}">发送</button>
+  </view>
+</view>
