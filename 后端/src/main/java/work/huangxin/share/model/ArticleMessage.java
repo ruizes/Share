@@ -27,10 +27,19 @@ public class ArticleMessage {
     @Column(name = "`create_time`")
     private Date createTime;
 
+    @Column(name = "`is_paid`")
+    private Boolean isPaid;
+
+    @Column(name = "`price`")
+    private Double price;
+
     private UserMessage userMessage;
 
     private ThemeMessage themeMessage;
 
     private List<CommentMessage> commentMessages;
+
+    // 非数据库字段，用于前端显示当前用户是否已购买
+    private Boolean isPurchased;
 
 }

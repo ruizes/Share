@@ -238,5 +238,44 @@ public class ArticleOperationController {
         return ResponseData.success();
     }
 
+    @GetMapping("/getArticleDetail/{articleId}")
+    @ApiOperation("获取文章详情")
+    public BaseResponse<ArticleMessage> getArticleDetail(@PathVariable Integer articleId, HttpServletRequest request) {
+        // 获取当前登录用户ID
+        WXSessionModel user = (WXSessionModel) request.getSession().getAttribute("user");
+        Integer userId = user != null ? user.getUserId() : null;
+
+        // 获取文章详情
+        ArticleMessage articleMessage = articleOperationService.getNewArticleById(articleId);
+        if (articleMessage == null) {
+            return ResponseData.error(CodeEnum.NOT_FOUND, "文章不存在");
+        }
+
+        // 检查文章是否需要付费
+        if (articleMessage.getIsPaid() != null && articleMessage.getIsPaid()) {
+            // 检查用户是否已经购买
+            if (userId == null) {
+                // 用户未登录，需要登录
+                articleMessage.setIsPurchased(false);
+                articleMessage.setArticleContent(null); // 隐藏文章内容
+            } else {
+                boolean isPurchased = purchaseService.isPurchased(userId, articleId);
+                articleMessage.setIsPurchased(isPurchased);
+                if (!isPurchased) {
+                    articleMessage.setArticleContent(null); // 隐藏文章内容
+                }
+            }
+        } else {
+            // 免费文章，直接显示内容
+            articleMessage.setIsPurchased(true);
+        }
+
+        return ResponseData.success(articleMessage);
+    }
+
+    // 需要注入PurchaseService
+    @Resource
+    private PurchaseService purchaseService;
+
 
 }

@@ -237,6 +237,12 @@
             <version>2.0.4.RELEASE</version>
         </dependency>
 
+        <!--WebSocket-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+
         <!--注入配置-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

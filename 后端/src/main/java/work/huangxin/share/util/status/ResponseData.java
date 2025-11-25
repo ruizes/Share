@@ -4,32 +4,18 @@ import com.alibaba.fastjson.JSONObject;
 import work.huangxin.share.globalException.MyException;
 
 
-public class ResponseData<T> extends BaseResponse {
-
-    private T data;
-
+public class ResponseData<T> extends BaseResponse<T> {
 
     private ResponseData() {
     }
 
 
     private ResponseData(CodeEnum code, T data) {
-        super(code);
-        this.data = data;
+        super(code, data);
     }
 
     public static <T> ResponseData<T> out(CodeEnum code, T data) {
         return new ResponseData<T>(code, data);
-    }
-
-
-    public T getData() {
-        return data;
-    }
-
-
-    public void setData(T data) {
-        this.data = data;
     }
 
 
@@ -38,7 +24,7 @@ public class ResponseData<T> extends BaseResponse {
      *
      * @return
      */
-    public static ResponseData success() {
+    public static <T> ResponseData<T> success() {
         return success(null);
     }
 
@@ -48,8 +34,8 @@ public class ResponseData<T> extends BaseResponse {
      * @param data
      * @return
      */
-    public static ResponseData success(Object data) {
-        ResponseData rs = new ResponseData();
+    public static <T> ResponseData<T> success(T data) {
+        ResponseData<T> rs = new ResponseData<>();
         rs.setCode(CodeEnum.SUCCESS.getCode());
         rs.setMsg(CodeEnum.SUCCESS.getMsg());
         rs.setData(data);
@@ -59,8 +45,8 @@ public class ResponseData<T> extends BaseResponse {
     /**
      * 失败
      */
-    public static ResponseData error(MyException errorInfo) {
-        ResponseData rs = new ResponseData();
+    public static <T> ResponseData<T> error(MyException errorInfo) {
+        ResponseData<T> rs = new ResponseData<>();
         rs.setCode(CodeEnum.SUCCESS.getCode());
         rs.setMsg(CodeEnum.SUCCESS.getMsg());
         rs.setData(null);
@@ -70,8 +56,8 @@ public class ResponseData<T> extends BaseResponse {
     /**
      * 失败
      */
-    public static ResponseData error(CodeEnum codeEnum) {
-        ResponseData rs = new ResponseData();
+    public static <T> ResponseData<T> error(CodeEnum codeEnum) {
+        ResponseData<T> rs = new ResponseData<>();
         rs.setCode(codeEnum.getCode());
         rs.setMsg(codeEnum.getMsg());
         rs.setData(null);
@@ -81,9 +67,20 @@ public class ResponseData<T> extends BaseResponse {
     /**
      * 失败
      */
-    public static ResponseData error(Integer code, String msg) {
-        ResponseData rs = new ResponseData();
+    public static <T> ResponseData<T> error(Integer code, String msg) {
+        ResponseData<T> rs = new ResponseData<>();
         rs.setCode(code);
+        rs.setMsg(msg);
+        rs.setData(null);
+        return rs;
+    }
+
+    /**
+     * 失败
+     */
+    public static <T> ResponseData<T> error(CodeEnum codeEnum, String msg) {
+        ResponseData<T> rs = new ResponseData<>();
+        rs.setCode(codeEnum.getCode());
         rs.setMsg(msg);
         rs.setData(null);
         return rs;
