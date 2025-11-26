@@ -27,6 +27,12 @@ public class ArticleMessage {
     @Column(name = "`create_time`")
     private Date createTime;
 
+    @Column(name = "`is_paid`")
+    private Integer isPaid;
+
+    @Column(name = "`price`")
+    private Double price;
+
     private UserMessage userMessage;
 
     private ThemeMessage themeMessage;
