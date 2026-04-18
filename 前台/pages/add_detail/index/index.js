@@ -12,7 +12,8 @@ Page({
     theme_id: -1,
     themeMessage: [],
     speech: false,
-    src: ""
+    src: "",
+    isAnonymous: false
   },
   //预览
   priview() {
@@ -57,6 +58,11 @@ Page({
       })
     }
   },
+  switchAnonymous(e) {
+    this.setData({
+      isAnonymous: e.detail.value
+    })
+  },
   formSubmit(e) {
     let that = this
 
@@ -95,6 +101,7 @@ Page({
                 data: {
                   themeId: that.data.theme_id,
                   articleContent: res.html,
+                  isAnonymous: that.data.isAnonymous ? 1 : 0
                 },
                 header: {
                   "authorization": wx.getStorageSync("token")

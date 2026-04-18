@@ -6,7 +6,7 @@ App({
     windowHeight: "",
     windowWidth: "",
     // url: "http://127.0.0.1:8081/wx",
-    url: "http://127.0.0.1:8081/wx",//服务器地址需要带 /wx
+    url: "http://127.0.0.1:8082/wx",//服务器地址需要带 /wx
     imageUrl: "https://*.oss-accelerate.aliyuncs.com/"//修改成oss地址,不然无法查看图片
   },
   onLaunch: function () {

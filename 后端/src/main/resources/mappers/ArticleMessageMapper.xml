@@ -10,6 +10,7 @@
         <result column="user_id" jdbcType="INTEGER" property="userId"/>
         <result column="theme_id" jdbcType="INTEGER" property="themeId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="is_anonymous" jdbcType="INTEGER" property="isAnonymous"/>
 
         <association property="userMessage" javaType="work.huangxin.share.model.UserMessage">
             <id column="user_id" jdbcType="INTEGER" property="userId"/>
@@ -22,18 +23,6 @@
             <id column="theme_id" jdbcType="INTEGER" property="themeId"/>
             <result column="theme_title" jdbcType="VARCHAR" property="themeTitle"/>
         </association>
-        <collection property="commentMessages" ofType="work.huangxin.share.model.CommentMessage">
-            <id column="comment_id" jdbcType="INTEGER" property="commentId"/>
-            <result column="comment_content" jdbcType="VARCHAR" property="commentContent"/>
-            <result column="article_id" jdbcType="INTEGER" property="articleId"/>
-            <result column="user_id" jdbcType="INTEGER" property="userId"/>
-            <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
-            <association property="userMessage" javaType="work.huangxin.share.model.UserMessage">
-                <id column="user_id" jdbcType="INTEGER" property="userId"/>
-                <result column="user_nickname" jdbcType="VARCHAR" property="userNickname"/>
-                <result column="user_avatar" jdbcType="VARCHAR" property="userAvatar"/>
-            </association>
-        </collection>
     </resultMap>
     <sql id="Base_Column_List">
         <!--
@@ -46,12 +35,13 @@
         article_message.user_id,
         article_message.theme_id,
         article_message.create_time,
+        article_message.is_anonymous,
         theme_message.theme_title,
         theme_message.theme_use,
-        user_message.user_nickname,
-        user_message.user_avatar,
-        user_message.user_motto,
-        user_message.user_gender,
+        case when article_message.is_anonymous = 1 then '匿名用户' else user_message.user_nickname end as user_nickname,
+        case when article_message.is_anonymous = 1 then '' else user_message.user_avatar end as user_avatar,
+        case when article_message.is_anonymous = 1 then '这个人很神秘，什么都没有留下' else user_message.user_motto end as user_motto,
+        case when article_message.is_anonymous = 1 then 0 else user_message.user_gender end as user_gender,
         article_content
         from user_message,
         article_message
@@ -80,13 +70,14 @@
         article_message.user_id,
         article_message.theme_id,
         article_message.create_time,
+        article_message.is_anonymous,
         article_content,
         theme_message.theme_title,
         theme_message.theme_use,
-        u.user_nickname,
-        u.user_avatar,
-        u.user_motto,
-        u.user_gender
+        case when article_message.is_anonymous = 1 then '匿名用户' else u.user_nickname end as user_nickname,
+        case when article_message.is_anonymous = 1 then '' else u.user_avatar end as user_avatar,
+        case when article_message.is_anonymous = 1 then '这个人很神秘，什么都没有留下' else u.user_motto end as user_motto,
+        case when article_message.is_anonymous = 1 then 0 else u.user_gender end as user_gender
         from user_message as u,
         article_message
         left join theme_message on
@@ -97,16 +88,17 @@
     <select id="getAllLikeArticle" resultMap="BaseResultMap">
 
 
-        SELECT user_message.user_nickname,
-        user_message.user_avatar,
-        user_message.user_motto,
-        user_message.user_gender,
+        SELECT case when article.is_anonymous = 1 then '匿名用户' else user_message.user_nickname end as user_nickname,
+        case when article.is_anonymous = 1 then '' else user_message.user_avatar end as user_avatar,
+        case when article.is_anonymous = 1 then '这个人很神秘，什么都没有留下' else user_message.user_motto end as user_motto,
+        case when article.is_anonymous = 1 then 0 else user_message.user_gender end as user_gender,
         theme_message.theme_title,
         theme_message.theme_use,
         article.create_time,
         article.article_id,
         article.user_id,
         article.theme_id,
+        article.is_anonymous,
         article.article_content
         FROM user_message,
         article_message as article

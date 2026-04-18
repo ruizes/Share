@@ -24,6 +24,9 @@ public class ReplayMessage {
     @Column(name = "`create_time`")
     private Date createTime;
 
+    @Column(name = "`is_anonymous`")
+    private Integer isAnonymous;
+
     private Integer replayUserId;
 
     private UserMessage replayUserMessage;

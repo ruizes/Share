@@ -52,6 +52,9 @@ public class CommentOperationController {
 
 //先添加，在查询，然后在保存通知
         commentMessage.setUserId(userId);
+        if (commentMessage.getIsAnonymous() == null) {
+            commentMessage.setIsAnonymous(0);
+        }
 
         commentService.add(commentMessage);
 
@@ -101,6 +104,9 @@ public class CommentOperationController {
         WXSessionModel user = (WXSessionModel) request.getSession().getAttribute("user");
 
         replayMessage.setUserId(user.getUserId());
+        if (replayMessage.getIsAnonymous() == null) {
+            replayMessage.setIsAnonymous(0);
+        }
 
         replayMessageOperationService.add(replayMessage);
 
