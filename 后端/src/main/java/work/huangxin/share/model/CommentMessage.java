@@ -25,6 +25,9 @@ public class CommentMessage {
     @Column(name = "`create_time`")
     private Date createTime;
 
+    @Column(name = "`is_anonymous`")
+    private Integer isAnonymous;
+
     private UserMessage userMessage;
 
     private List<ReplayMessage> replayMessageList;

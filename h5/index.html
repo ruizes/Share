@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>校园论坛 - H5版</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <div id="loading-text" class="loading-text">加载中...</div>
+        </div>
+        
+        <div id="toast" class="toast" style="display: none;"></div>
+        
+        <div id="modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-title" id="modal-title">提示</div>
+                <div class="modal-text" id="modal-text"></div>
+                <div class="modal-buttons">
+                    <button class="modal-btn cancel" id="modal-cancel">取消</button>
+                    <button class="modal-btn confirm" id="modal-confirm">确定</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="comment-popup-mask" class="comment-popup-mask"></div>
+        <div id="comment-popup" class="comment-popup">
+            <div class="anonymous-option">
+                <input type="checkbox" id="comment-anonymous">
+                <label for="comment-anonymous">匿名发布</label>
+            </div>
+            <textarea id="comment-textarea" class="comment-textarea" placeholder="说点什么..."></textarea>
+            <div style="overflow: hidden;">
+                <button id="comment-send-btn" class="send-btn">发送</button>
+            </div>
+        </div>
+        
+        <div id="page-login" class="page login-page">
+            <div class="login-container">
+                <div class="login-title">校园论坛</div>
+                <div class="login-subtitle">匿名分享你的校园生活</div>
+                <div class="login-input-group">
+                    <label>昵称</label>
+                    <input type="text" id="login-nickname" placeholder="请输入昵称">
+                </div>
+                <button id="login-btn" class="login-btn">登录</button>
+                <div class="guest-login">
+                    或者 <span id="guest-login-btn">游客模式</span> 浏览
+                </div>
+            </div>
+        </div>
+        
+        <div id="page-index" class="page">
+            <div class="nav-bar">
+                <div class="nav-content">
+                    <div class="user-avatar" id="user-avatar-btn">
+                        <img id="header-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSIyNSIgZmlsbD0iIzA3YzE2MCIvPjx0ZXh0IHg9IjI1IiB5PSIzNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiPuS4quWvhTwvdGV4dD48L3N2Zz4=" alt="">
+                    </div>
+                    <div class="nav-tabs">
+                        <span class="nav-tab active" data-tab="recommend">推荐</span>
+                        <span class="nav-tab" data-tab="home">主页</span>
+                        <span class="nav-tab" data-tab="notice">消息</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="home-container" id="tab-recommend">
+                <div id="article-list" class="article-list"></div>
+            </div>
+            
+            <div class="home-container" id="tab-home" style="display: none;">
+                <div class="article-list" id="like-article-list"></div>
+            </div>
+            
+            <div class="home-container" id="tab-notice" style="display: none;">
+                <div class="article-list" id="notice-list"></div>
+            </div>
+            
+            <div id="fab-btn" class="fab-button">+</div>
+        </div>
+        
+        <div id="page-detail" class="page detail-page">
+            <div class="detail-header">
+                <div class="back-btn" id="detail-back-btn">←</div>
+            </div>
+            
+            <div class="detail-container">
+                <div class="detail-article" id="detail-article"></div>
+                <div class="comment-section">
+                    <h3 style="margin-bottom: 15px; color: #333;">评论</h3>
+                    <div id="comment-list"></div>
+                </div>
+            </div>
+            
+            <div class="bottom-bar">
+                <div class="like-btn" id="like-btn">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 26.25L13.125 24.75C7.5 20.25 3.75 16.5 3.75 12C3.75 9.75 5.25 7.5 7.5 6.375C9.75 5.25 11.25 5.25 13.125 6.375L15 7.875L16.875 6.375C18.75 5.25 20.25 5.25 22.5 6.375C24.75 7.5 26.25 9.75 26.25 12C26.25 16.5 22.5 20.25 16.875 24.75L15 26.25Z" fill="#999" stroke="#999" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="comment-input-btn" id="comment-input-btn">写评论...</div>
+            </div>
+        </div>
+        
+        <div id="page-add" class="page add-page">
+            <div class="detail-header">
+                <div class="back-btn" id="add-back-btn">←</div>
+            </div>
+            
+            <div class="add-container">
+                <div class="add-header">
+                    <div class="theme-select" id="theme-select-btn">
+                        <span id="current-theme">选择主题</span>
+                    </div>
+                    <div class="anonymous-option" style="border: none; padding: 0;">
+                        <input type="checkbox" id="add-anonymous">
+                        <label for="add-anonymous">匿名发布</label>
+                    </div>
+                </div>
+                
+                <div class="editor-container">
+                    <textarea id="editor-content" class="editor-content" placeholder="开始输入..."></textarea>
+                    <div class="editor-toolbar">
+                        <button class="tool-btn" id="insert-image-btn">📷</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="add-bottom">
+                <div class="add-buttons">
+                    <button class="add-btn secondary" id="preview-btn">预览</button>
+                    <button class="add-btn" id="publish-btn">发布</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="page-me" class="page">
+            <div class="detail-header">
+                <div class="back-btn" id="me-back-btn">←</div>
+            </div>
+            
+            <div class="profile-page">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="profile-avatar-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSI0MCIgZmlsbD0iIzA3YzE2MCIvPjx0ZXh0IHg9IjQwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzNCIgZmlsbD0id2hpdGUiPuS4quWvhTwvdGV4dD48L3N2Zz4=" alt="">
+                    </div>
+                    <div class="profile-name" id="profile-name">未登录</div>
+                    <div class="profile-motto" id="profile-motto">这个人很懒,什么也没有留下</div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-num" id="stat-posts">0</div>
+                        <div class="stat-label">帖子</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num" id="stat-likes">0</div>
+                        <div class="stat-label">获赞</div>
+                    </div>
+                </div>
+                
+                <div class="article-list" id="my-article-list"></div>
+                
+                <button id="logout-btn" class="logout-btn" style="display: none;">退出登录</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/router.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

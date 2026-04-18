@@ -27,6 +27,9 @@ public class ArticleMessage {
     @Column(name = "`create_time`")
     private Date createTime;
 
+    @Column(name = "`is_anonymous`")
+    private Integer isAnonymous;
+
     private UserMessage userMessage;
 
     private ThemeMessage themeMessage;

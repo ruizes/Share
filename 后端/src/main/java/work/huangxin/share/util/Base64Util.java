@@ -1,11 +1,9 @@
 package work.huangxin.share.util;
 
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
-
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
+import java.util.Base64;
 
 public class Base64Util {
 
@@ -13,11 +11,8 @@ public class Base64Util {
         if (imgStr == null) {
             return false;
         }
-        BASE64Decoder decoder = new BASE64Decoder();
         try {
-            // 解密
-            byte[] b = decoder.decodeBuffer(imgStr);
-            // 处理数据
+            byte[] b = Base64.getDecoder().decode(imgStr);
             for (int i = 0; i < b.length; ++i) {
                 if (b[i] < 0) {
                     b[i] += 256;
@@ -49,7 +44,7 @@ public class Base64Util {
             e.printStackTrace();
         }
         if (b != null) {
-            result = new BASE64Encoder().encode(b);
+            result = Base64.getEncoder().encodeToString(b);
         }
         return result;
     }
