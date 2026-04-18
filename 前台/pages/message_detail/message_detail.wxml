@@ -83,7 +83,11 @@
     </view>
   </view> -->
   <view id="popLayer" hidden='{{!isShow}}' bind:tap="pop"></view>
-  <view id="popBox" style="height:30%" hidden='{{!isShow}}'>
+  <view id="popBox" style="height:35%" hidden='{{!isShow}}'>
+    <view class="anonymous-option-comment">
+      <switch checked="{{isAnonymousComment}}" bindchange="switchAnonymousComment" color="#07c160"/>
+      <text class="anonymous-text">匿名评论</text>
+    </view>
     <textarea value="{{commentMessage.commentContent}}" placeholder="评论该文章" placeholder-style="font-size:25rpx;color:cornflowerblue" maxlength="140" bindinput="inputComment"></textarea>
     <view class="sendCommentImage">
       <image src="/image/send.png" bindtap="sendComment" />
@@ -106,7 +110,11 @@
 </view>
 <!-- 回复窗口 -->
 <view id="popLayer" hidden='{{!isReplay}}' bind:tap="replayPop"></view>
-<view id="popBox" style="height:30%" hidden='{{!isReplay}}'>
+<view id="popBox" style="height:35%" hidden='{{!isReplay}}'>
+  <view class="anonymous-option-comment">
+    <switch checked="{{isAnonymousReplay}}" bindchange="switchAnonymousReplay" color="#07c160"/>
+    <text class="anonymous-text">匿名回复</text>
+  </view>
   <textarea value="{{replayMessage.replayContent}}" placeholder="回复-{{replayMessage.nickName}}" placeholder-style="font-size:25rpx;color:cornflowerblue" maxlength="140" bindinput="inputReplay"></textarea>
   <view class="sendCommentImage">
     <image src="/image/send.png" bindtap="sendReplay" />

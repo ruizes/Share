@@ -64,6 +64,10 @@
           <editor id="editor" class="ql-container" placeholder="{{placeholder}}" bindinput="input" showImgSize showImgToolbar showImgResize bindstatuschange="onStatusChange" read-only="{{readOnly}}" bindready="onEditorReady"></editor>
         </scroll-view>
         <view class="submit">
+          <view class="anonymous-option">
+            <switch checked="{{isAnonymous}}" bindchange="switchAnonymous" color="#07c160"/>
+            <text class="anonymous-text">匿名发布</text>
+          </view>
           <button class="button" type="primary" formType="submit">保存</button>
           <button class="button" type="primary" bindtap="priview">预览</button>
         </view>
