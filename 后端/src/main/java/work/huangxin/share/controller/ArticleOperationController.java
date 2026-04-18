@@ -48,6 +48,9 @@ public class ArticleOperationController {
             return ResponseData.error(403, "检测到内容违规,请重新输入");
         }
         articleMessage.setUserId(userId);
+        if (articleMessage.getIsAnonymous() == null) {
+            articleMessage.setIsAnonymous(0);
+        }
         articleOperationService.add(articleMessage);
         return ResponseData.success();
     }

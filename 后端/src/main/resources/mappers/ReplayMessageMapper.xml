@@ -10,6 +10,7 @@
         <result column="user_id" jdbcType="INTEGER" property="userId"/>
         <result column="replay_content" jdbcType="VARCHAR" property="replayContent"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="is_anonymous" jdbcType="INTEGER" property="isAnonymous"/>
 
         <association property="commentUserMessage"
                      javaType="work.huangxin.share.model.UserMessage">
@@ -35,10 +36,11 @@
         b.replay_user_id as replay_user_id,
         b.replay_content as replay_content,
         b.create_time as create_time,
+        b.is_anonymous,
         a.user_id as a_user_id,
-        a.user_nickname as a_user_nickname,
-        a.user_gender as a_user_gender,
-        a.user_avatar as a_user_avatar,
+        case when b.is_anonymous = 1 then '匿名用户' else a.user_nickname end as a_user_nickname,
+        case when b.is_anonymous = 1 then 0 else a.user_gender end as a_user_gender,
+        case when b.is_anonymous = 1 then '' else a.user_avatar end as a_user_avatar,
         c.user_id as c_user_id,
         c.user_nickname as c_user_nickname,
         c.user_gender as c_user_gender,
@@ -59,10 +61,11 @@
         b.replay_user_id as replay_user_id,
         b.replay_content as replay_content,
         b.create_time as create_time,
+        b.is_anonymous,
         a.user_id as a_user_id,
-        a.user_nickname as a_user_nickname,
-        a.user_gender as a_user_gender,
-        a.user_avatar as a_user_avatar,
+        case when b.is_anonymous = 1 then '匿名用户' else a.user_nickname end as a_user_nickname,
+        case when b.is_anonymous = 1 then 0 else a.user_gender end as a_user_gender,
+        case when b.is_anonymous = 1 then '' else a.user_avatar end as a_user_avatar,
         c.user_id as c_user_id,
         c.user_nickname as c_user_nickname,
         c.user_gender as c_user_gender,

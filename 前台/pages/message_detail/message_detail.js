@@ -9,18 +9,21 @@ Page({
     navTop: 0,
     article: {},
     isLike: false,
+    commentMessage: {
+      commentContent: "",
+      articleId: "",
+      isAnonymous: 0
+    },
     replayMessage: {
       commentId: "-1",
       userId: "",
       nickName: '',
       replayUserId: '',
-      replayContent: ""
+      replayContent: "",
+      isAnonymous: 0
     },
-
-    commentMessage: {
-      commentContent: "",
-      articleId: ""
-    },
+    isAnonymousComment: false,
+    isAnonymousReplay: false,
     userId: "",
     isReplay: false,
     isShow: false,
@@ -106,6 +109,9 @@ Page({
       title: '发布中',
     })
 
+    that.setData({
+      'replayMessage.isAnonymous': that.data.isAnonymousReplay ? 1 : 0
+    })
     wx.request({
       url: getApp().globalData.url + '/saveReplay',
       header: {
@@ -489,7 +495,8 @@ Page({
     }
 
     that.setData({
-      isShow: false
+      isShow: false,
+      'commentMessage.isAnonymous': that.data.isAnonymousComment ? 1 : 0
     })
     wx.showLoading({
       title: '发布中',
@@ -530,6 +537,16 @@ Page({
   inputComment(e) {
     this.setData({
       'commentMessage.commentContent': e.detail.value
+    })
+  },
+  switchAnonymousComment(e) {
+    this.setData({
+      isAnonymousComment: e.detail.value
+    })
+  },
+  switchAnonymousReplay(e) {
+    this.setData({
+      isAnonymousReplay: e.detail.value
     })
   },
 
