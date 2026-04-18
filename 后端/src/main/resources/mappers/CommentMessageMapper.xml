@@ -10,6 +10,7 @@
         <result column="article_id" jdbcType="INTEGER" property="articleId"/>
         <result column="user_id" jdbcType="INTEGER" property="userId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="is_anonymous" jdbcType="INTEGER" property="isAnonymous"/>
         <association property="userMessage" javaType="work.huangxin.share.model.UserMessage">
             <id column="user_id" jdbcType="INTEGER" property="userId"/>
             <result column="user_nickname" jdbcType="VARCHAR" property="userNickname"/>
@@ -27,7 +28,10 @@
 
 
         select comment_id, comment_content, article_id, comment_message.user_id, comment_message.create_time,
-        user_nickname,user_gender, user_avatar
+        comment_message.is_anonymous,
+        case when comment_message.is_anonymous = 1 then '匿名用户' else user_nickname end as user_nickname,
+        case when comment_message.is_anonymous = 1 then 0 else user_gender end as user_gender,
+        case when comment_message.is_anonymous = 1 then '' else user_avatar end as user_avatar
         from
         comment_message,user_message
         where
@@ -38,7 +42,10 @@
     </select>
     <select id="getCommentMessage" resultMap="BaseResultMap">
 
-        select *
+        select comment_message.*,
+        case when comment_message.is_anonymous = 1 then '匿名用户' else user_message.user_nickname end as user_nickname,
+        case when comment_message.is_anonymous = 1 then 0 else user_message.user_gender end as user_gender,
+        case when comment_message.is_anonymous = 1 then '' else user_message.user_avatar end as user_avatar
         from comment_message,
         user_message
         where comment_message.user_id = user_message.user_id and comment_message.comment_id =#{commentId} limit 1

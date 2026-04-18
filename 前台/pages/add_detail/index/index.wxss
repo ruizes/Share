@@ -79,3 +79,17 @@
   height: 80rpx;
   margin-top: 20rpx;
 }
+
+.anonymous-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.anonymous-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-left: 10rpx;
+}
