@@ -47,10 +47,18 @@ public class CorsConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http.formLogin()
-//                .loginProcessingUrl("/swagger-ui.html")
                 .and()
                 .authorizeRequests()
-                .antMatchers("/**", "/**")
+                .antMatchers(
+                        "/",
+                        "/swagger-ui.html",
+                        "/swagger-resources/**",
+                        "/v2/api-docs",
+                        "/webjars/**",
+                        "/csrf",
+                        "/error",
+                        "/wx/**"
+                )
                 .permitAll()
                 .anyRequest().authenticated()
                 .and().csrf().disable();
