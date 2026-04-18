@@ -35,7 +35,8 @@
     {
       "name": "audience.expires-second",
       "type": "java.lang.Integer",
-      "sourceType": "work.huangxin.share.model.Audience"
+      "sourceType": "work.huangxin.share.model.Audience",
+      "defaultValue": 0
     },
     {
       "name": "audience.name",
